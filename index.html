@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="A bilingual directory of free, freemium, and premium software linking to official publisher websites.">
+  <title>Azad — Software Directory</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11131b;
+      --panel: #191c27;
+      --line: #ffffff16;
+      --text: #f5f4f8;
+      --muted: #a9abba;
+      --lime: #d3f36b;
+      --purple: #a58bff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 75% 4%, #8463c522, transparent 34rem), var(--bg);
+      color: var(--text);
+      font: 15px/1.7 "Segoe UI", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    .topbar {
+      height: 76px;
+      padding: 0 max(22px, calc((100% - 1120px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; text-decoration: none; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--lime); color: #141721;
+      font-size: 22px;
+    }
+    .brand-dot { color: var(--lime); }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+    nav a:hover { color: var(--lime); }
+    .language-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; }
+    .language-switch button {
+      padding: 5px 9px; border: 0; border-radius: 6px;
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 11px;
+    }
+    .language-switch button.active { background: #ffffff14; color: var(--lime); }
+    .hero {
+      width: min(1120px, calc(100% - 44px));
+      min-height: 430px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 36px;
+      padding: 45px 0 58px;
+    }
+    .eyebrow { margin: 0 0 13px; color: var(--lime); font-size: 12px; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(42px, 5.3vw, 66px); line-height: 1.1; letter-spacing: -2px; }
+    .hero h1 span { color: var(--lime); }
+    .hero-copy > p:not(.eyebrow) { max-width: 470px; margin: 0 0 24px; color: var(--muted); line-height: 1.9; }
+    .primary-link {
+      display: inline-flex; gap: 11px; align-items: center;
+      padding: 10px 17px; border-radius: 9px;
+      background: var(--lime); color: #17191d; font-weight: 700;
+      font-size: 13px; text-decoration: none;
+    }
+    .trust-note { display: block; margin-top: 16px; color: #85899a; font-size: 11px; }
+    .ad-placeholder {
+      width: min(1120px, calc(100% - 44px));
+      min-height: 92px;
+      margin: 0 auto 34px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px dashed #ffffff30;
+      border-radius: 12px;
+      color: #a9abba;
+      background: #191c2766;
+      text-align: center;
+      font-size: 12px;
+    }
+    .ad-placeholder strong { color: var(--lime); font-size: 10px; letter-spacing: 1px; }
+    .hero-art { min-height: 300px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .halo { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: radial-gradient(circle, #a58bff40, transparent 70%); }
+    .ring { position: absolute; width: 370px; height: 200px; border: 1px solid #d5c7ff25; border-radius: 50%; transform: rotate(-23deg); }
+    .art-panel {
+      position: relative; width: 210px; height: 240px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #ffffff27; border-radius: 22px;
+      background: linear-gradient(145deg, #303348ed, #1a1d2aed);
+      box-shadow: 0 35px 90px #0007; transform: rotate(-7deg);
+    }
+    .art-star { color: var(--lime); font-size: 53px; }
+    .art-bars { display: grid; gap: 9px; }
+    .art-bars i { height: 7px; border-radius: 8px; background: #ffffff25; }
+    .art-bars i:nth-child(2) { width: 70%; }
+    .art-label { align-self: flex-start; padding: 4px 10px; border-radius: 20px; background: #d3f36b20; color: var(--lime); font-size: 10px; }
+    .spark { position: absolute; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); font-size: 21px; }
+    .spark.one { top: 20px; right: 12%; color: var(--purple); }
+    .spark.two { bottom: 25px; left: 12%; color: var(--lime); }
+    .catalog { width: min(1120px, calc(100% - 44px)); margin: 0 auto; padding: 28px 0 82px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+    .section-heading .eyebrow { margin-bottom: 5px; }
+    h2 { margin: 0; font-size: clamp(25px, 3vw, 35px); letter-spacing: -.5px; }
+    #count { margin: 0 0 6px; color: #888d9e; font-size: 12px; }
+    .search {
+      height: 54px; margin-bottom: 16px; padding: 0 16px;
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    }
+    .search-icon { color: var(--purple); font-size: 25px; }
+    .search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
+    .search input::placeholder { color: #777d8e; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter-group { margin: 14px 0 18px; }
+    .filter-label { display: block; margin-bottom: 8px; color: #858a9b; font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .filter-group .filters { margin-bottom: 0; }
+    .download-advisory { margin: -4px 0 18px; color: #888d9e; font-size: 10px; }
+    .filter {
+      padding: 6px 14px; border: 1px solid var(--line); border-radius: 24px;
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 11px;
+    }
+    .filter:hover { border-color: #a58bff88; }
+    .filter.active { border-color: var(--lime); background: var(--lime); color: #17191d; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      min-height: 260px; padding: 16px; display: flex; flex-direction: column;
+      border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(145deg, #1b1e2a, #171a24);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #a58bff70; }
+    .preview {
+      display: block;
+      height: 118px;
+      margin: -16px -16px 13px;
+      overflow: hidden;
+      border-radius: 14px 14px 8px 8px;
+      background: linear-gradient(130deg, #343248, #1d2634 55%, #455054);
+    }
+    .preview img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+    .preview:hover img { transform: scale(1.04); }
+    .card-top, .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+    .icon-link { text-decoration: none; border-radius: 13px; }
+    .icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border: 1px solid #ffffff14; border-radius: 13px;
+      background: #fff; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .icon img { display: block; width: 100%; height: 100%; padding: 7px; object-fit: contain; }
+    .icon-link:hover .icon { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--lime); }
+    .icon-link:focus-visible, .download:focus-visible, button:focus-visible, nav a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .tag { padding: 3px 9px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: 10px; }
+    .license-tag { padding: 3px 8px; border: 1px solid #d3f36b40; border-radius: 20px; color: var(--lime); font-size: 9px; white-space: nowrap; }
+    .license-tag.premium { border-color: #a58bff65; background: #a58bff18; color: #c4b5ff; }
+    .license-tag.freemium { border-color: #76dddb60; color: #76dddb; }
+    .card h3 { margin: 12px 0 3px; font-size: 17px; }
+    .description { min-height: 44px; margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .platforms { color: #858a9b; font-size: 10px; }
+    .download {
+      padding: 7px 10px; border-radius: 7px;
+      background: #d3f36b19; color: var(--lime);
+      font-size: 10px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .download:hover { background: #d3f36b30; }
+    .empty { padding: 40px 10px; color: var(--muted); text-align: center; }
+    .publish {
+      width: min(1120px, calc(100% - 44px)); margin: 0 auto 65px; padding: 30px;
+      display: flex; justify-content: space-between; align-items: center; gap: 25px;
+      border: 1px solid #a58bff35; border-radius: 18px;
+      background: radial-gradient(ellipse at 0% 100%, #a58bff19, transparent 55%), #191c27;
+    }
+    .publish p { max-width: 630px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .publish a { flex-shrink: 0; color: var(--lime); font-size: 12px; text-decoration: none; }
+    footer { padding: 20px 22px; border-top: 1px solid var(--line); color: #858a9b; text-align: center; font-size: 11px; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: Tahoma, "Segoe UI", sans-serif; }
+    html[dir="rtl"] .hero h1, html[dir="rtl"] .hero-copy, html[dir="rtl"] .section-heading,
+    html[dir="rtl"] .card, html[dir="rtl"] .publish { text-align: right; }
+    @media (max-width: 760px) {
+      .topbar { height: 66px; padding: 0 18px; }
+      nav { gap: 12px; }
+      nav a { font-size: 11px; }
+      .hero { width: calc(100% - 38px); grid-template-columns: 1fr; gap: 0; padding-top: 42px; }
+      .hero-art { min-height: 270px; }
+      .catalog, .publish { width: calc(100% - 38px); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .publish { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      nav a[href="#publish"] { display: none; }
+      .topbar { gap: 8px; }
+      .language-switch button { padding: 5px 7px; font-size: 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .card { min-height: 205px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Azad home"><span class="brand-mark">آ</span><span>Azad<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#software" data-copy="navSoftware">Software</a>
+      <a href="#publish" data-copy="navPublish">Publish</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Language">
+      <button class="active" type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ur" aria-pressed="false">اردو</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-copy="eyebrow">✦ &nbsp; Open source. Open choice.</p>
+        <h1><span data-copy="titleOne">Good software.</span><br><span data-copy="titleTwo">For every budget.</span></h1>
+        <p data-copy="intro">Find free tools for everyday work. Browse by category or search, then visit the official download page.</p>
+        <a class="primary-link" href="#software"><span data-copy="browse">Browse software</span><span aria-hidden="true">↓</span></a>
+        <span class="trust-note" data-copy="trust">✓ &nbsp; We link to official websites. No installer files are hosted here.</span>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div><div class="ring"></div>
+        <div class="art-panel"><span class="art-star">✳</span><div class="art-bars"><i></i><i></i><i></i></div><span class="art-label" data-copy="artLabel">Free tools, your way</span></div>
+        <span class="spark one">✦</span><span class="spark two">⌘</span>
+      </div>
+    </section>
+
+    <aside class="ad-placeholder" aria-label="Advertisement placeholder">
+      <strong data-copy="adLabel">AD SPACE</strong>
+      <span data-copy="adText">Ad network approval and your publisher code are needed before ads can appear.</span>
+    </aside>
+
+    <section class="catalog" id="software">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-copy="sectionEyebrow">THE SOFTWARE LIBRARY</p><h2 data-copy="sectionTitle">Find your next tool</h2></div>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span hidden data-copy="searchLabel">Search software</span>
+        <input id="query" type="search" placeholder="Search by name, purpose, or platform…" data-placeholder="search" autocomplete="off">
+      </label>
+      <div class="filter-group">
+        <span class="filter-label" data-copy="browseByPurpose">Browse by purpose</span>
+        <div class="filters" id="filters" role="group" aria-label="Software categories"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" data-copy="licenseType">License type</span>
+        <div class="filters" id="licenses" role="group" aria-label="Filter by license type"></div>
+      </div>
+      <p class="download-advisory" data-copy="advisory">Only download content you own or are authorized to access. Respect copyright and each website's terms.</p>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <p class="empty" id="empty" hidden data-copy="empty">No results. Try a different search or category.</p>
+    </section>
+
+    <section class="publish" id="publish">
+      <div><p class="eyebrow" data-copy="publishEyebrow">READY TO SHARE YOUR SITE?</p><h2 data-copy="publishTitle">Free hosting, simple start.</h2><p data-copy="publishText">You can publish this website on a free hosting plan and get a free provider subdomain. Free tiers may sleep when idle; see current terms before publishing.</p></div>
+      <a href="https://render.com/docs/free" target="_blank" rel="noopener noreferrer"><span data-copy="hostingLink">Read free hosting details</span> ↗</a>
+    </section>
+  </main>
+  <footer data-copy="footer">Azad · Free software directory · Download from official sources</footer>
+
+  <script>
+    const apps = [
+      {name:"VLC",category:"video",license:"free",icon:"vlc.png",shot:"vlc-showcase.jpg",platforms:"Windows · macOS · Linux · Android",url:"https://www.videolan.org/vlc/",en:"A free media player for a wide range of audio and video formats.",ur:"مختلف ویڈیو اور آڈیو فارمیٹس چلانے کے لیے مفت میڈیا پلیئر۔"},
+      {name:"GIMP",category:"design",license:"free",icon:"gimp.svg",shot:"gimp-showcase.jpg",platforms:"Windows · macOS · Linux",url:"https://www.gimp.org/downloads/",en:"Open-source photo retouching and image editing for creative projects.",ur:"تخلیقی کاموں، تصاویر کی اصلاح اور تدوین کے لیے آزاد ماخذ پروگرام۔"},
+      {name:"LibreOffice",category:"office",license:"free",icon:"libreoffice.svg",platforms:"Windows · macOS · Linux",url:"https://www.libreoffice.org/download/",en:"A free office suite for documents, spreadsheets, and presentations.",ur:"دستاویزات، اسپریڈشیٹس اور پریزنٹیشنز کے لیے مفت آفس سوٹ۔"},
+      {name:"Blender",category:"3d",license:"free",icon:"blender.svg",platforms:"Windows · macOS · Linux",url:"https://www.blender.org/download/",en:"A powerful free tool for 3D modeling, animation, and rendering.",ur:"تھری ڈی ماڈلنگ، اینیمیشن اور رینڈرنگ کے لیے مفت طاقتور ٹول۔"},
+      {name:"Audacity",category:"audio",license:"free",icon:"audacity.svg",platforms:"Windows · macOS · Linux",url:"https://www.audacityteam.org/download/",en:"Free software for recording and editing audio.",ur:"آڈیو ریکارڈ اور ایڈٹ کرنے کے لیے مفت سافٹ ویئر۔"},
+      {name:"OBS Studio",category:"video",license:"free",icon:"obsstudio.svg",platforms:"Windows · macOS · Linux",url:"https://obsproject.com/download",en:"Free software for live streaming and screen recording.",ur:"لائیو اسٹریمنگ اور اسکرین ریکارڈنگ کے لیے مفت پروگرام۔"},
+      {name:"Inkscape",category:"design",license:"free",icon:"inkscape.svg",platforms:"Windows · macOS · Linux",url:"https://inkscape.org/release/",en:"Create vector graphics, logos, and illustrations.",ur:"ویکٹر گرافکس، لوگو اور خاکے بنانے کا پروگرام۔"},
+      {name:"Krita",category:"design",license:"free",icon:"krita.svg",platforms:"Windows · macOS · Linux",url:"https://krita.org/en/download/",en:"Free digital painting and illustration software.",ur:"ڈیجیٹل پینٹنگ اور خاکہ سازی کے لیے مفت سافٹ ویئر۔"},
+      {name:"7-Zip",category:"utilities",license:"free",icon:"7zip.svg",platforms:"Windows · Linux",url:"https://www.7-zip.org/download.html",en:"A free utility for compressing and extracting files.",ur:"فائلیں کمپریس اور ایکسٹریکٹ کرنے کی مفت افادیت۔"},
+      {name:"Free Download Manager",category:"download",license:"free",icon:"fdm.ico",platforms:"Windows · macOS · Linux · Android",url:"https://www.freedownloadmanager.org/download.htm",en:"Manage and schedule downloads. Download only files you are authorized to access.",ur:"ڈاؤن لوڈ منظم اور شیڈول کریں۔ صرف وہ فائلیں ڈاؤن لوڈ کریں جن تک رسائی کی اجازت ہو۔"},
+      {name:"Motrix",category:"download",license:"free",icon:"motrix.png",shot:"motrix-showcase.webp",platforms:"Windows · macOS · Linux",url:"https://motrix.app/download",en:"Open-source download manager for HTTP, FTP, and BitTorrent links. Use it for authorized content only.",ur:"HTTP، FTP اور BitTorrent لنکس کے لیے آزاد ماخذ ڈاؤن لوڈ مینیجر۔ صرف مجاز مواد کے لیے استعمال کریں۔"},
+      {name:"Internet Download Manager",category:"download",license:"premium",icon:"idm.ico",platforms:"Windows",url:"https://www.internetdownloadmanager.com/download.html",en:"Windows download manager with a 30-day trial; a paid license is required afterward.",ur:"Windows کے لیے ڈاؤن لوڈ مینیجر؛ 30 دن کی آزمائش کے بعد ادائیگی والا لائسنس درکار ہے۔"},
+      {name:"darktable",category:"photo",license:"free",icon:"darktable.ico",platforms:"Windows · macOS · Linux",url:"https://www.darktable.org/install/",en:"Free, open-source workflow and RAW photo editor for photographers.",ur:"فوٹوگرافروں کے لیے RAW تصاویر کی تدوین اور ورک فلو کا مفت آزاد ماخذ پروگرام۔"},
+      {name:"RawTherapee",category:"photo",license:"free",icon:"rawtherapee.ico",platforms:"Windows · macOS · Linux",url:"https://www.rawtherapee.com/downloads/",en:"Free RAW photo processing software with detailed color and exposure controls.",ur:"رنگ اور روشنی کے تفصیلی کنٹرول کے ساتھ RAW تصویر پروسیسنگ کا مفت سافٹ ویئر۔"},
+      {name:"Paint.NET",category:"photo",license:"free",icon:"paintnet.png",platforms:"Windows",url:"https://www.getpaint.net/download.html",en:"Windows image editor. The official site offers a free download and a paid Store option.",ur:"Windows کے لیے تصویری ایڈیٹر؛ سرکاری سائٹ پر مفت ڈاؤن لوڈ اور بامعاوضہ Store ورژن موجود ہے۔"},
+      {name:"Photopea",category:"photo",license:"freemium",icon:"photopea.svg",shot:"photopea-showcase.png",platforms:"Web · Browser",url:"https://www.photopea.com/",en:"Browser-based photo editor. Free access is available; see the official site for current plans.",ur:"براؤزر میں چلنے والا تصویری ایڈیٹر؛ مفت استعمال دستیاب ہے، موجودہ پلان سرکاری سائٹ پر دیکھیں۔",action:"web"},
+      {name:"DaVinci Resolve",category:"video",license:"freemium",icon:"davinciresolve.svg",shot:"davinci-showcase.jpg",platforms:"Windows · macOS · Linux",url:"https://www.blackmagicdesign.com/products/davinciresolve",en:"Professional video editing with a free version and an optional paid Studio edition.",ur:"پیشہ ورانہ ویڈیو ایڈیٹنگ؛ مفت ورژن اور اختیاری بامعاوضہ Studio ایڈیشن۔"},
+      {name:"DaVinci Resolve Studio",category:"video",license:"premium",icon:"davinciresolve.svg",shot:"davinci-showcase.jpg",platforms:"Windows · macOS · Linux",url:"https://www.blackmagicdesign.com/products/davinciresolve",en:"Paid Studio edition with advanced post-production features. Check the vendor for current pricing.",ur:"اضافی پوسٹ پروڈکشن فیچرز والا بامعاوضہ Studio ایڈیشن؛ تازہ قیمت ناشر کی سائٹ پر دیکھیں۔"},
+      {name:"Kdenlive",category:"video",license:"free",icon:"kdenlive.svg",platforms:"Windows · macOS · Linux",url:"https://kdenlive.org/download/",en:"Free and open-source video editor for multi-track projects.",ur:"ملٹی ٹریک منصوبوں کے لیے مفت آزاد ماخذ ویڈیو ایڈیٹر۔"},
+      {name:"Shotcut",category:"video",license:"free",icon:"shotcut.ico",shot:"shotcut-showcase.png",platforms:"Windows · macOS · Linux",url:"https://www.shotcut.org/download/",en:"Free, open-source video editor with broad format support.",ur:"وسیع فارمیٹ سپورٹ کے ساتھ مفت آزاد ماخذ ویڈیو ایڈیٹر۔"},
+      {name:"HandBrake",category:"video",license:"free",icon:"handbrake.png",shot:"handbrake-showcase.png",platforms:"Windows · macOS · Linux",url:"https://handbrake.fr/downloads.php",en:"Free open-source tool for converting video files you own or may legally process.",ur:"اپنی ملکیت یا قانونی طور پر قابلِ پروسیسنگ ویڈیو فائلوں کے لیے مفت کنورٹر۔"},
+      {name:"ShareX",category:"utilities",license:"free",icon:"sharex.svg",shot:"sharex-showcase.png",platforms:"Windows",url:"https://getsharex.com/",en:"Free, open-source screenshot capture and screen recording for Windows.",ur:"Windows کے لیے اسکرین شاٹ اور اسکرین ریکارڈنگ کا مفت آزاد ماخذ پروگرام۔"},
+      {name:"FileZilla Client",category:"transfer",license:"free",icon:"filezilla.svg",platforms:"Windows · macOS · Linux",url:"https://filezilla-project.org/download.php?type=client",en:"Free FTP, FTPS, and SFTP file transfer client.",ur:"FTP، FTPS اور SFTP فائل منتقلی کے لیے مفت کلائنٹ۔"},
+      {name:"WinSCP",category:"transfer",license:"free",icon:"winscp.ico",platforms:"Windows",url:"https://winscp.net/eng/download.php",en:"Free Windows client for secure file transfer and remote file management.",ur:"محفوظ فائل منتقلی اور ریموٹ فائل مینجمنٹ کے لیے مفت Windows کلائنٹ۔"},
+      {name:"Adobe Photoshop",category:"photo",license:"premium",icon:"photoshop.svg",platforms:"Windows · macOS · Web",url:"https://www.adobe.com/products/photoshop.html",en:"Professional photo editing and design software sold by subscription.",ur:"پیشہ ورانہ تصویری تدوین اور ڈیزائن سافٹ ویئر؛ سبسکرپشن کے ذریعے دستیاب۔"},
+      {name:"Adobe Illustrator",category:"design",license:"premium",icon:"illustrator.svg",platforms:"Windows · macOS · Web",url:"https://www.adobe.com/products/illustrator.html",en:"Professional vector illustration software available by subscription.",ur:"پیشہ ورانہ ویکٹر آرٹ سافٹ ویئر؛ سبسکرپشن کے ذریعے دستیاب۔"},
+      {name:"Adobe Premiere Pro",category:"video",license:"premium",icon:"premierepro.svg",platforms:"Windows · macOS",url:"https://www.adobe.com/products/premiere.html",en:"Professional video editing software available by subscription.",ur:"پیشہ ورانہ ویڈیو ایڈیٹنگ سافٹ ویئر؛ سبسکرپشن کے ذریعے دستیاب۔"},
+      {name:"CorelDRAW Graphics Suite",category:"design",license:"premium",icon:"coreldraw.ico",platforms:"Windows · macOS · Web",url:"https://www.coreldraw.com/en/product/coreldraw/",en:"Professional vector design suite with subscription and one-time purchase options.",ur:"پیشہ ورانہ ویکٹر ڈیزائن سوٹ؛ سبسکرپشن اور ایک بار خریدنے کے اختیارات۔"},
+      {name:"Canva",category:"design",license:"freemium",icon:"canva.ico",platforms:"Web · Windows · macOS · Mobile",url:"https://www.canva.com/pricing/",en:"Online design editor with a free tier and optional paid plans.",ur:"آن لائن ڈیزائن ایڈیٹر؛ مفت سہولت اور اختیاری بامعاوضہ پلان۔",action:"web"}
+    ];
+    const words = {
+      en:{
+        navSoftware:"Software",navPublish:"Publish",eyebrow:"✦  Open source. Open choice.",titleOne:"Good software.",titleTwo:"For every budget.",intro:"Explore trusted tools for work, creativity, and everyday tasks. Compare plans, then visit the maker's official site.",browse:"Explore software",trust:"✓  Official links only. We don't host installers.",artLabel:"Find your next favorite",adLabel:"AD SPACE",adText:"Real ads require an approved ad account and publisher code.",sectionEyebrow:"THE SOFTWARE LIBRARY",sectionTitle:"Find your next tool",browseByPurpose:"Browse by purpose",licenseType:"Choose a plan",all:"All tools",design:"Design",office:"Office",video:"Video",audio:"Audio",utilities:"Utilities",download:"Download managers",photo:"Photo & image",transfer:"File transfer","3d":"3D & animation",allLicenses:"All plans",free:"Free",freemium:"Freemium",premium:"Premium",search:"Search name, category, or platform…",searchLabel:"Search software",official:"Official site",open:"Open official site for",programs:"programs",program:"program",empty:"No results. Try another search or filter.",advisory:"Only download content you own or are authorized to access. Respect copyright and each website's terms.",publishEyebrow:"READY TO SHARE YOUR SITE?",publishTitle:"Free hosting, simple start.",publishText:"A free static host can provide a provider subdomain. Check its current terms, especially before adding ads or using the site commercially.",hostingLink:"Read hosting terms",footer:"Azad · Software directory · Download from official sources",language:"Language"},
+      ur:{
+        navSoftware:"سافٹ ویئر",navPublish:"اشاعت",eyebrow:"✦  آزاد ماخذ، آزاد انتخاب",titleOne:"اچھا سافٹ ویئر۔",titleTwo:"ہر بجٹ کے لیے۔",intro:"کام، تخلیق اور روزمرہ ضرورت کے ٹولز دیکھیں۔ پلان کا موازنہ کریں، پھر بنانے والے کی سرکاری سائٹ پر جائیں۔",browse:"سافٹ ویئر دیکھیں",trust:"✓  صرف سرکاری لنکس۔ ہم انسٹالر فائلیں نہیں رکھتے۔",artLabel:"اپنا پسندیدہ ٹول تلاش کریں",adLabel:"اشتہار کی جگہ",adText:"اصل اشتہارات کے لیے منظور شدہ اشتہاری اکاؤنٹ اور publisher code درکار ہے۔",sectionEyebrow:"سافٹ ویئر کی لائبریری",sectionTitle:"اپنا اگلا ٹول تلاش کریں",browseByPurpose:"کام کے لحاظ سے دیکھیں",licenseType:"پلان منتخب کریں",all:"تمام ٹولز",design:"ڈیزائن",office:"آفس",video:"ویڈیو",audio:"آڈیو",utilities:"افادیت",download:"ڈاؤن لوڈ مینیجر",photo:"فوٹو اور تصویر",transfer:"فائل منتقلی","3d":"3D اور اینیمیشن",allLicenses:"تمام پلان",free:"مفت",freemium:"فریمیئم",premium:"بامعاوضہ",search:"نام، زمرہ یا پلیٹ فارم تلاش کریں…",searchLabel:"سافٹ ویئر تلاش کریں",official:"سرکاری سائٹ",open:"سرکاری سائٹ کھولیں:",programs:"پروگرام",program:"پروگرام",empty:"کوئی نتیجہ نہیں۔ تلاش یا فلٹر بدل کر دیکھیں۔",advisory:"صرف وہ مواد ڈاؤن لوڈ کریں جس کی ملکیت یا اجازت آپ کے پاس ہو۔ کاپی رائٹ اور ہر ویب سائٹ کی شرائط کا احترام کریں۔",publishEyebrow:"اپنی ویب سائٹ شیئر کریں",publishTitle:"مفت ہوسٹنگ سے آسان شروعات۔",publishText:"مفت static hosting پر فراہم کنندہ کا ذیلی ڈومین مل سکتا ہے۔ اشتہارات یا کاروباری استعمال سے پہلے موجودہ شرائط ضرور دیکھیں۔",hostingLink:"ہوسٹنگ کی شرائط دیکھیں",footer:"آزاد · سافٹ ویئر ڈائریکٹری · سرکاری ذرائع سے ڈاؤن لوڈ کریں",language:"زبان"}
+    };
+    let lang="en", category="all", license="all";
+    const grid=document.querySelector("#grid"), filters=document.querySelector("#filters"), licenses=document.querySelector("#licenses"), query=document.querySelector("#query");
+    function render(){
+      const t=words[lang], term=query.value.trim().toLocaleLowerCase();
+      const makeFilter=(key,selected,onSelect,target)=>{
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="filter"+(selected===key?" active":"");
+        button.textContent=t[key]||key;
+        button.setAttribute("aria-pressed",String(selected===key));
+        button.onclick=()=>{onSelect(key);render()};
+        target.append(button);
+      };
+      filters.replaceChildren();
+      ["all",...new Set(apps.map(a=>a.category))].forEach(c=>makeFilter(c,category,key=>category=key,filters));
+      licenses.replaceChildren();
+      ["allLicenses","free","freemium","premium"].forEach(key=>{
+        const value=key==="allLicenses"?"all":key;
+        makeFilter(value,license,next=>license=next,licenses);
+      });
+      const found=apps.filter(a=>
+        (category==="all"||a.category===category)&&
+        (license==="all"||a.license===license)&&
+        `${a.name} ${a.en} ${a.ur} ${a.platforms} ${t[a.category]||a.category} ${t[a.license]}`.toLocaleLowerCase().includes(term)
+      );
+      grid.replaceChildren(...found.map(a=>{
+        const card=document.createElement("article");card.className="card";
+        if(a.shot){
+          const preview=document.createElement("a");
+          preview.className="preview";
+          preview.href=a.url;
+          preview.target="_blank";
+          preview.rel="noopener noreferrer";
+          preview.setAttribute("aria-label",`${t.open} ${a.name}`);
+          const screenshot=document.createElement("img");
+          screenshot.src=`assets/${a.shot}`;
+          screenshot.alt=`${a.name} software preview`;
+          screenshot.loading="lazy";
+          screenshot.onerror=()=>preview.remove();
+          preview.append(screenshot);
+          card.append(preview);
+        }
+        const top=document.createElement("div");top.className="card-top";
+        const iconLink=document.createElement("a");iconLink.className="icon-link";iconLink.href=a.url;iconLink.target="_blank";iconLink.rel="noopener noreferrer";iconLink.setAttribute("aria-label",`${t.open} ${a.name}`);
+        const icon=document.createElement("span");icon.className="icon";icon.setAttribute("aria-hidden","true");
+        const image=document.createElement("img");image.src=`assets/${a.icon}`;image.alt="";image.loading="lazy";icon.append(image);iconLink.append(icon);
+        const meta=document.createElement("div");meta.className="card-meta";
+        const tag=document.createElement("span");tag.className="tag";tag.textContent=t[a.category]||a.category;
+        const plan=document.createElement("span");plan.className=`license-tag ${a.license}`;plan.textContent=t[a.license];
+        meta.append(tag,plan);top.append(iconLink,meta);
+        const title=document.createElement("h3");title.textContent=a.name;
+        const desc=document.createElement("p");desc.className="description";desc.textContent=lang==="ur"?a.ur:a.en;
+        const bottom=document.createElement("div");bottom.className="card-bottom";
+        const platform=document.createElement("span");platform.className="platforms";platform.textContent=a.platforms;
+        const link=document.createElement("a");link.className="download";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=t.official+" ↗";
+        bottom.append(platform,link);card.append(top,title,desc,bottom);return card;
+      }));
+      document.querySelector("#count").textContent=`${found.length} ${found.length===1?t.program:t.programs}`;
+      document.querySelector("#empty").hidden=found.length!==0;
+    }
+    function setLanguage(next){
+      lang=next;const t=words[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";
+      document.title=lang==="ur"?"آزاد — سافٹ ویئر ڈائریکٹری":"Azad — Software Directory";
+      document.querySelectorAll("[data-copy]").forEach(el=>{const key=el.dataset.copy;if(t[key])el.textContent=t[key]});
+      query.placeholder=t.search;
+      document.querySelector(".language-switch").setAttribute("aria-label",t.language);
+      filters.setAttribute("aria-label",t.browseByPurpose);
+      licenses.setAttribute("aria-label",t.licenseType);
+      document.querySelectorAll("[data-lang]").forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+      render();
+    }
+    document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+    query.addEventListener("input",render);setLanguage("en");
+  </script>
+</body>
+</html>
