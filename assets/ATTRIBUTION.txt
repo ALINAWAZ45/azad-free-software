@@ -1,0 +1,41 @@
+Brand icons and product previews
+================================
+
+Simple Icons SVGs use the CC0 1.0 Universal dedication:
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/LICENSE.md
+
+Simple Icons CDN assets:
+- GIMP, LibreOffice, Blender, Audacity, OBS Studio, Inkscape, Krita, and 7-Zip
+- Photopea, DaVinci Resolve, Kdenlive, FileZilla, and ShareX
+
+Publisher-hosted brand icons:
+- VLC: https://images.videolan.org/images/favicon-192.png
+- Free Download Manager: https://www.freedownloadmanager.org/favicon.ico
+- Motrix: https://motrix.app/app-icon-square-shadow.png
+- Internet Download Manager: https://www.internetdownloadmanager.com/favicon.ico
+- darktable: https://www.darktable.org/favicon.ico
+- RawTherapee: https://rawtherapee.com/favicon.ico
+- Paint.NET: https://www.getpaint.net/images/Logo4_192.png
+- Shotcut: https://www.shotcut.org/assets/img/favicon.ico
+- HandBrake: https://handbrake.fr/img/logo.png
+- WinSCP: https://winscp.net/favicon.ico
+- CorelDRAW: https://www.coreldraw.com/favicon.ico
+- Canva: https://www.canva.com/favicon.ico
+- Adobe Photoshop, Illustrator, and Premiere Pro product marks:
+  https://main--federal--adobecom.aem.page/federal/assets/svgs/
+
+Product preview images copied from publisher websites:
+- VLC: https://www.videolan.org/images/og/vlc.jpg
+- GIMP: https://www.gimp.org/downloads/downloadsplash-aryeom.jpg
+- Motrix: https://motrix.app/screenshots/motrix-dashboard-en-light.webp
+- Photopea: https://www.photopea.com/promo/screens/scr5.png
+- DaVinci Resolve: Blackmagic Design product page hero image
+- Shotcut: https://www.shotcut.org/assets/img/screenshots/Shotcut-18.11.18.png
+- HandBrake: https://handbrake.fr/img/slides/slide1_mac.png
+- ShareX: https://getsharex.com/img/ShareX_Screenshot.png
+
+Product names, logos, and screenshots remain the property of their respective
+owners unless a separate license applies. Screenshots are provided as product
+identification previews and link to their publishers. Confirm each publisher's
+reuse terms or obtain permission before monetized/public commercial use; remove
+any image whose reuse rights you cannot verify.
